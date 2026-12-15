@@ -1,0 +1,17 @@
+---
+title: "Manual de Bolsillo: Programacion 2026"
+author: "JavierC"
+date: "2026-12-15"
+language: es-ES
+subject: "Programacion"
+keywords: [Python, Java, Go, C++, C, Programacion]
+abstract: |
+  Coleccion de manuales de bolsillo para Python, Java, Golang, C++ y C.
+  Edicion 2026.
+toc: true
+toc-depth: 2
+numbersections: true
+geometry: margin=2cm
+fontsize: 11pt
+linestretch: 1.2
+---
