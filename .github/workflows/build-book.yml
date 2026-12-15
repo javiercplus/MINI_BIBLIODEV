@@ -1,0 +1,101 @@
+name: Build Book (PDF + EPUB)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '*.md'
+      - 'book-metadata.yaml'
+      - 'build-book.sh'
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:  
+
+jobs:
+  build-book:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Install Pandoc and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended texlive-latex-extra
+          # Para EPUB
+          sudo apt-get install -y pandoc-citeproc
+      
+      - name: Make build script executable
+        run: chmod +x build-book.sh
+      
+      - name: Combine markdown files
+        run: ./build-book.sh
+      
+      - name: Generate PDF
+        run: |
+          pandoc book-combined.md \
+            -o manual-programacion-2026.pdf \
+            --pdf-engine=xelatex \
+            --toc \
+            --toc-depth=2 \
+            -V geometry:margin=2cm \
+            -V fontsize=11pt \
+            -V linestretch=1.2 \
+            -V colorlinks=true \
+            -V linkcolor=blue \
+            --highlight-style=tango
+      
+      - name: Generate EPUB
+        run: |
+          pandoc book-combined.md \
+            -o manual-programacion-2026.epub \
+            --toc \
+            --toc-depth=2 \
+            --epub-chapter-level=2 \
+            --epub-metadata=book-metadata.yaml \
+            --highlight-style=tango \
+            -V lang=es
+      
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-pdf
+          path: manual-programacion-2026.pdf
+          retention-days: 90
+      
+      - name: Upload EPUB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: manual-epub
+          path: manual-programacion-2026.epub
+          retention-days: 90
+      
+      - name: Create Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: v${{ github.run_number }}
+          name: "Manual Programacion 2026 - Build #${{ github.run_number }}"
+          body: |
+            ## Manual de Programacion 2026
+            
+            ### Capitulos incluidos:
+            - Python 2026
+            - Java 2026
+            - Golang 2026
+            - C++ 2026
+            - C Puro 2026
+            
+            ### Formatos:
+            - PDF: `manual-programacion-2026.pdf`
+            - EPUB: `manual-programacion-2026.epub`
+            
+            Build automatico #${{ github.run_number }}
+          files: |
+            manual-programacion-2026.pdf
+            manual-programacion-2026.epub
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
