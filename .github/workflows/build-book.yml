@@ -19,11 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          ref: ${{ github.event.inputs.branch || 'main' }}
+      - name: Checkout repository (SHA-256)
+        run: |
+          git init --object-format=sha256
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git fetch --depth=1 origin ${{ github.event.inputs.branch || github.ref_name }}
+          git checkout FETCH_HEAD
       
       - name: Install Pandoc and dependencies
         run: |
