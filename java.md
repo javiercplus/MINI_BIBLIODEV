@@ -3,7 +3,7 @@
 Aqui tienes lo esencial de Java. Directo al grano, sin ceremonias innecesarias. ;)
 
 ## 1. VARIABLES Y TIPOS DE DATOS
-Java es de tipado estatico. Desde hace anos, `var` es tu amigo para inferencia local.
+Java es de tipado estatico. Desde hace años, `var` es tu amigo para inferencia local.
 
 ```java
 // Tipos primitivos (van en minuscula, son rapidos)
