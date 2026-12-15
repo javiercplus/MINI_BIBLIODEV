@@ -65,7 +65,7 @@ jobs:
             --epub-chapter-level=1 \
             --epub-metadata=book-metadata.yaml \
             --css=epub.css \
-            --highlight-style=pygments \
+            --no-highlight \
             -V lang=es
 
       - name: Upload PDF artifact
