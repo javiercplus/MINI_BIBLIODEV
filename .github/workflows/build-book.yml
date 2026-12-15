@@ -14,10 +14,13 @@ on:
         required: false
         default: 'main'
 
+permissions:
+  contents: write
+
 jobs:
   build-book:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout repository (SHA-256)
         run: |
@@ -25,18 +28,18 @@ jobs:
           git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
           git fetch --depth=1 origin ${{ github.event.inputs.branch || github.ref_name }}
           git checkout FETCH_HEAD
-      
+
       - name: Install Pandoc and dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended texlive-latex-extra
-      
+
       - name: Make build script executable
         run: chmod +x build-book.sh
-      
+
       - name: Combine markdown files
         run: ./build-book.sh
-      
+
       - name: Generate PDF
         run: |
           pandoc book-combined.md \
@@ -50,7 +53,7 @@ jobs:
             -V colorlinks=true \
             -V linkcolor=blue \
             --highlight-style=tango
-      
+
       - name: Generate EPUB
         run: |
           pandoc book-combined.md \
@@ -61,46 +64,57 @@ jobs:
             --epub-metadata=book-metadata.yaml \
             --highlight-style=tango \
             -V lang=es
-      
+
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
         with:
           name: manual-pdf
           path: manual-programacion-2026.pdf
           retention-days: 90
-      
+
       - name: Upload EPUB artifact
         uses: actions/upload-artifact@v4
         with:
           name: manual-epub
           path: manual-programacion-2026.epub
           retention-days: 90
-      
-      - name: Create Release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v1
+
+      - name: Prepare Release Tag (Date)
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && (github.event.inputs.branch == 'main' || github.event.inputs.branch == ''))
+        run: |
+          TAG=$(TZ="America/Caracas" date +v%Y.%m.%d)
+          echo "RELEASE_TAG=$TAG" >> $GITHUB_ENV
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f "$TAG"
+          git push -f origin "$TAG"
+
+      - name: Create or Overwrite Release
+        if: env.RELEASE_TAG != ''
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
-          name: "Manual Programacion 2026 - Build #${{ github.run_number }}"
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: "Manual Programacion 2026 (${{ env.RELEASE_TAG }})"
           body: |
             ## Manual de Programacion 2026
-            
+
             ### Capitulos incluidos:
             - Python 2026
             - Java 2026
             - Golang 2026
             - C++ 2026
             - C Puro 2026
-            
+
             ### Formatos:
             - PDF: `manual-programacion-2026.pdf`
             - EPUB: `manual-programacion-2026.epub`
-            
-            Build automatico #${{ github.run_number }}
+
+            Actualizado el ${{ env.RELEASE_TAG }} (Build #${{ github.run_number }})
           files: |
             manual-programacion-2026.pdf
             manual-programacion-2026.epub
           draft: false
           prerelease: false
+          overwrite_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
