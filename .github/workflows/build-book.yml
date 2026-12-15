@@ -7,9 +7,12 @@ on:
       - '*.md'
       - 'book-metadata.yaml'
       - 'build-book.sh'
-  pull_request:
-    branches: [ main ]
-  workflow_dispatch:  
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Rama a construir'
+        required: false
+        default: 'main'
 
 jobs:
   build-book:
@@ -18,6 +21,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.inputs.branch || 'main' }}
       
       - name: Install Pandoc and dependencies
         run: |
