@@ -1,6 +1,6 @@
 /* Márgenes seguros para paginación EPUB */
 @page {
-  margin: 1.2em 1.4em;
+  margin: 1em 1.2em;
 }
 
 html {
@@ -13,9 +13,9 @@ body {
   color: #2c251d;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 1em;
-  line-height: 1.5;
+  line-height: 1.2;
   margin: 0;
-  padding: 0 0.6em;
+  padding: 0 0.5em;
   text-align: left;
   orphans: 2;
   widows: 2;
@@ -24,7 +24,7 @@ body {
 /* Títulos sin provocar saltos de página gigantes */
 h1, h2, h3, h4 {
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.15;
   color: #1f1913;
   margin-left: 0;
   margin-right: 0;
@@ -35,40 +35,40 @@ h1, h2, h3, h4 {
 }
 
 h1 {
-  font-size: 1.6em;
+  font-size: 1.55em;
   border-bottom: 2px solid #9c6644;
-  padding-bottom: 0.25em;
-  margin-top: 0.8em;
-  margin-bottom: 0.6em;
-}
-
-h2 {
-  font-size: 1.25em;
-  border-bottom: 1px solid #dfd6c1;
-  padding-bottom: 0.15em;
-  margin-top: 1.2em;
+  padding-bottom: 0.2em;
+  margin-top: 0.7em;
   margin-bottom: 0.45em;
 }
 
-h3 {
-  font-size: 1.05em;
-  color: #3d3226;
+h2 {
+  font-size: 1.22em;
+  border-bottom: 1px solid #dfd6c1;
+  padding-bottom: 0.15em;
   margin-top: 1em;
   margin-bottom: 0.35em;
 }
 
+h3 {
+  font-size: 1.04em;
+  color: #3d3226;
+  margin-top: 0.85em;
+  margin-bottom: 0.25em;
+}
+
 p {
-  margin: 0.5em 0;
+  margin: 0.35em 0;
   text-indent: 0;
 }
 
 ul, ol {
-  margin: 0.5em 0;
-  padding-left: 1.4em;
+  margin: 0.35em 0;
+  padding-left: 1.3em;
 }
 
 li {
-  margin: 0.2em 0;
+  margin: 0.15em 0;
 }
 
 /* Índice limpio */
@@ -81,7 +81,7 @@ nav#toc ol,
 nav[epub|type="toc"] ol {
   list-style-type: none;
   padding-left: 1em;
-  margin: 0.2em 0;
+  margin: 0.15em 0;
 }
 
 nav#toc > ol,
@@ -91,7 +91,7 @@ nav[epub|type="toc"] > ol {
 
 nav#toc li,
 nav[epub|type="toc"] li {
-  margin: 0.25em 0;
+  margin: 0.2em 0;
 }
 
 nav#toc a,
@@ -107,19 +107,19 @@ p code, li code, td code {
   font-size: 0.85em;
   background-color: #ece4d0;
   color: #8c2d19;
-  padding: 0.08em 0.25em;
+  padding: 0.06em 0.22em;
   border-radius: 3px;
-  word-break: break-word;
 }
 
-/* Bloques de código: se ajustan al ancho y permiten salto de página */
+/* Bloques de código: en horizontal, compactos y sin cortes por token */
 div.sourceCode {
   background-color: #efe9d8;
   border: 1px solid #dfd6c1;
   border-left: 3px solid #9c6644;
   border-radius: 4px;
-  padding: 0.6em 0.8em;
-  margin: 0.75em 0;
+  padding: 0.5em 0.7em;
+  margin: 0.6em 0;
+  overflow-x: auto;
   page-break-inside: auto;
   break-inside: auto;
 }
@@ -130,11 +130,11 @@ pre, pre.sourceCode {
   padding: 0;
   border: none;
   font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
-  font-size: 0.78em;
-  line-height: 1.35;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  font-size: 0.8em;
+  line-height: 1.15;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 pre code,
@@ -143,13 +143,15 @@ pre.sourceCode code {
   background: transparent;
   padding: 0;
   margin: 0;
-  white-space: pre-wrap;
-  word-break: break-word;
+  line-height: 1.15;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 pre.sourceCode > code > span {
   display: inline;
-  line-height: 1.35;
+  line-height: 1.15;
   margin: 0;
   padding: 0;
 }
@@ -159,11 +161,13 @@ pre.sourceCode > code > span > a {
 }
 
 pre:not(.sourceCode) {
+  background-color: #efe9d8;
   border: 1px solid #dfd6c1;
   border-left: 3px solid #9c6644;
   border-radius: 4px;
-  padding: 0.6em 0.8em;
-  margin: 0.75em 0;
+  padding: 0.5em 0.7em;
+  margin: 0.6em 0;
+  overflow-x: auto;
   page-break-inside: auto;
   break-inside: auto;
 }
@@ -172,8 +176,8 @@ pre:not(.sourceCode) {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 0.8em 0;
-  font-size: 0.85em;
+  margin: 0.65em 0;
+  font-size: 0.84em;
   table-layout: auto;
   page-break-inside: auto;
   break-inside: auto;
@@ -190,7 +194,7 @@ tr {
 
 th, td {
   border: 1px solid #d5cab2;
-  padding: 0.35em 0.5em;
+  padding: 0.3em 0.45em;
   text-align: left;
   vertical-align: top;
   word-wrap: break-word;
@@ -208,8 +212,8 @@ tr:nth-child(even) {
 
 /* Citas */
 blockquote {
-  margin: 0.75em 0;
-  padding: 0.4em 0.8em;
+  margin: 0.6em 0;
+  padding: 0.35em 0.7em;
   border-left: 3px solid #b08968;
   background-color: #efe9d8;
   color: #4a3f33;
