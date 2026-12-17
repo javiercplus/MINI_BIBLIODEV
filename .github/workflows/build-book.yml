@@ -64,7 +64,7 @@ jobs:
             --to=epub3 \
             --toc \
             --toc-depth=2 \
-            --split-level=0 \
+            --split-level=1 \
             --metadata-file=book-metadata.yaml \
             --css=epub.css \
             --no-highlight \
