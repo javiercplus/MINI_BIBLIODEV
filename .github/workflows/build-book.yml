@@ -65,9 +65,9 @@ jobs:
             --toc \
             --toc-depth=2 \
             --split-level=1 \
-            --epub-metadata=book-metadata.yaml \
+            --metadata-file=book-metadata.yaml \
             --css=epub.css \
-            --highlight-style=tango \
+            --no-highlight \
             -V lang=es
 
       - name: Upload PDF artifact
