@@ -191,4 +191,4 @@ List<String> mayusculas = nombres.stream()
     .toList(); // ["CARLOS", "BEATRIZ"]
 ```
 
-Fin del manual. A compilar se ha dicho. ;)
+Creo ya es mas claro java? xd. ;)
