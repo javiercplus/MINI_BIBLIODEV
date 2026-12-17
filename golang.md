@@ -356,4 +356,4 @@ pilaInt.Push(2)
 valor, ok := pilaInt.Pop()
 ```
 
-Fin del manual. A compilar y correr se ha dicho. ;)
+Ahora si a programar usando gooooositoooo. ;)
