@@ -148,4 +148,4 @@ cuadrados = [x**2 for x in range(5)]  # [0, 1, 4, 9, 16]
 pares = [x for x in range(10) if x % 2 == 0]
 ```
 
-Fin del manual. A programar se ha dicho. ;)
+Ya sabes hacer un hola mundo, mañana quiero una base de datos en python y un kernel. ;)
