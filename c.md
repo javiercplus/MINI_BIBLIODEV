@@ -475,4 +475,4 @@ if (int x = obtenerValor(); x > 0) {
 }
 ```
 
-Fin del manual. A compilar con -Wall -Wextra se ha dicho. ;)
+Ya sabes compila con -Wall -Wextra XD. ;)
