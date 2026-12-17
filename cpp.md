@@ -373,4 +373,4 @@ T sumar(T a, T b) {
 // import <vector>;
 ```
 
-Fin del manual. A compilar con -std=c++20 se ha dicho. ;)
+AHORA a compilar con -std=c++20. ;)
