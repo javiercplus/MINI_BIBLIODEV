@@ -14,19 +14,14 @@ COMBINED="book-combined.md"
 
 > "$COMBINED"
 
-
-cat book-metadata.yaml >> "$COMBINED"
-echo "" >> "$COMBINED"
-
+# Solo agregamos los capítulos, sin "---" entre ellos
 for chapter in "${CHAPTERS[@]}"; do
     if [ -f "$chapter" ]; then
-        echo "---" >> "$COMBINED"
-        echo "" >> "$COMBINED"
         cat "$chapter" >> "$COMBINED"
-        echo "" >> "$COMBINED"
+        printf "\n\n" >> "$COMBINED"
         echo "Agregado: $chapter"
     else
-        echo "XD No encontrado: $chapter"
+        echo "No encontrado: $chapter"
     fi
 done
 
