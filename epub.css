@@ -1,6 +1,6 @@
 /* Márgenes seguros para paginación EPUB */
 @page {
-  margin: 1em 1.2em;
+  margin: 0.9em 1.1em;
 }
 
 html {
@@ -15,7 +15,7 @@ body {
   font-size: 1em;
   line-height: 1.2;
   margin: 0;
-  padding: 0 0.5em;
+  padding: 0 0.45em;
   text-align: left;
   orphans: 2;
   widows: 2;
@@ -35,35 +35,35 @@ h1, h2, h3, h4 {
 }
 
 h1 {
-  font-size: 1.55em;
+  font-size: 1.5em;
   border-bottom: 2px solid #9c6644;
-  padding-bottom: 0.2em;
-  margin-top: 0.7em;
-  margin-bottom: 0.45em;
+  padding-bottom: 0.18em;
+  margin-top: 0.6em;
+  margin-bottom: 0.4em;
 }
 
 h2 {
-  font-size: 1.22em;
+  font-size: 1.2em;
   border-bottom: 1px solid #dfd6c1;
-  padding-bottom: 0.15em;
-  margin-top: 1em;
-  margin-bottom: 0.35em;
+  padding-bottom: 0.12em;
+  margin-top: 0.9em;
+  margin-bottom: 0.3em;
 }
 
 h3 {
-  font-size: 1.04em;
+  font-size: 1.02em;
   color: #3d3226;
-  margin-top: 0.85em;
+  margin-top: 0.75em;
   margin-bottom: 0.25em;
 }
 
 p {
-  margin: 0.35em 0;
+  margin: 0.32em 0;
   text-indent: 0;
 }
 
 ul, ol {
-  margin: 0.35em 0;
+  margin: 0.32em 0;
   padding-left: 1.3em;
 }
 
@@ -91,7 +91,7 @@ nav[epub|type="toc"] > ol {
 
 nav#toc li,
 nav[epub|type="toc"] li {
-  margin: 0.2em 0;
+  margin: 0.18em 0;
 }
 
 nav#toc a,
@@ -104,37 +104,33 @@ a {
 /* Código en línea */
 p code, li code, td code {
   font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
-  font-size: 0.85em;
+  font-size: 0.84em;
   background-color: #ece4d0;
   color: #8c2d19;
-  padding: 0.06em 0.22em;
+  padding: 0.05em 0.2em;
   border-radius: 3px;
 }
 
-/* Bloques de código: en horizontal, compactos y sin cortes por token */
-div.sourceCode {
+/* Bloques de código: sin caja cerrada para evitar hojas vacías */
+div.sourceCode,
+pre,
+pre.sourceCode,
+pre:not(.sourceCode) {
   background-color: #efe9d8;
-  border: 1px solid #dfd6c1;
-  border-left: 3px solid #9c6644;
-  border-radius: 4px;
-  padding: 0.5em 0.7em;
-  margin: 0.6em 0;
-  overflow-x: auto;
-  page-break-inside: auto;
-  break-inside: auto;
-}
-
-pre, pre.sourceCode {
-  background-color: #efe9d8;
-  margin: 0;
-  padding: 0;
   border: none;
+  border-left: 3px solid #9c6644;
+  border-radius: 0;
+  padding: 0.35em 0.6em;
+  margin: 0.45em 0;
   font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
-  font-size: 0.8em;
+  font-size: 0.78em;
   line-height: 1.15;
   white-space: pre;
   word-break: normal;
   overflow-wrap: normal;
+  overflow-x: auto;
+  page-break-inside: auto !important;
+  break-inside: auto !important;
 }
 
 pre code,
@@ -160,24 +156,12 @@ pre.sourceCode > code > span > a {
   display: none;
 }
 
-pre:not(.sourceCode) {
-  background-color: #efe9d8;
-  border: 1px solid #dfd6c1;
-  border-left: 3px solid #9c6644;
-  border-radius: 4px;
-  padding: 0.5em 0.7em;
-  margin: 0.6em 0;
-  overflow-x: auto;
-  page-break-inside: auto;
-  break-inside: auto;
-}
-
 /* Tablas adaptables al ancho del lector */
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 0.65em 0;
-  font-size: 0.84em;
+  margin: 0.55em 0;
+  font-size: 0.82em;
   table-layout: auto;
   page-break-inside: auto;
   break-inside: auto;
@@ -194,7 +178,7 @@ tr {
 
 th, td {
   border: 1px solid #d5cab2;
-  padding: 0.3em 0.45em;
+  padding: 0.28em 0.4em;
   text-align: left;
   vertical-align: top;
   word-wrap: break-word;
@@ -212,8 +196,8 @@ tr:nth-child(even) {
 
 /* Citas */
 blockquote {
-  margin: 0.6em 0;
-  padding: 0.35em 0.7em;
+  margin: 0.5em 0;
+  padding: 0.3em 0.65em;
   border-left: 3px solid #b08968;
   background-color: #efe9d8;
   color: #4a3f33;
