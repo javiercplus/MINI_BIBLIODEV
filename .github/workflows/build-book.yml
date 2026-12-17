@@ -60,12 +60,14 @@ jobs:
         run: |
           pandoc book-combined.md \
             -o manual-programacion-2026.epub \
+            --from=markdown+smart \
+            --to=epub3 \
             --toc \
             --toc-depth=2 \
-            --epub-chapter-level=1 \
+            --split-level=1 \
             --epub-metadata=book-metadata.yaml \
             --css=epub.css \
-            --no-highlight \
+            --highlight-style=tango \
             -V lang=es
 
       - name: Upload PDF artifact
